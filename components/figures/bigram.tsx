@@ -67,7 +67,7 @@ export function BigramFigure() {
   }, [ctx]);
 
   return (
-    <Figure caption={'A real bigram model, "trained" on the corpus shown (counting is the training). Click a context word to see its next-word distribution; generate to sample from the model. The output is locally plausible and globally meaningless — each word knows only the word before it.'}>
+    <Figure caption={'A real bigram model, "trained" on the corpus shown (counting is the training). Click a context word to see its next-word distribution; generate to sample from the model. The output is locally plausible and globally meaningless: each word knows only the word before it.'}>
       <div className="flex w-full max-w-2xl flex-col items-center gap-3 font-mono text-[11px]">
         <div className="max-w-xl text-center leading-relaxed opacity-55">
           {CORPUS}
@@ -88,7 +88,7 @@ export function BigramFigure() {
             <div className="mb-1 opacity-60">
               after &quot;{ctx === '.' ? '. (sentence start)' : ctx}&quot;:
             </div>
-            <div className="min-h-[104px]">
+            <div className="min-h-[120px]">
             {rows.map((r) => (
               <div key={r.tok} className="flex items-center gap-2">
                 <span className="w-10 text-right">{r.tok}</span>
@@ -102,7 +102,7 @@ export function BigramFigure() {
             ))}
             </div>
           </div>
-          <div className="flex max-w-[240px] flex-col items-center gap-2">
+          <div className="flex w-[240px] flex-col items-center gap-2">
             <button
               onClick={() => setSampleText(generate())}
               className="ink-button rounded-sm px-2 py-1"

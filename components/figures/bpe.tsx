@@ -79,7 +79,7 @@ export function BpeFigure() {
       <div className="flex w-full flex-col items-center gap-2 font-mono text-[11.5px]">
         <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
           {state.words.map((toks, wi) => (
-            <div key={wi} className="flex items-center gap-0.5">
+            <div key={wi} className="flex items-center gap-0.5" style={{ minWidth: `${WORDS[wi][0].length * 17 + 28}px` }}>
               {toks.map((t, i) => (
                 <span
                   key={i}
