@@ -131,10 +131,28 @@ export function MathTips() {
       bubble.style.opacity = '1';
     };
 
+    // Touch and keyboard: a tap or focus on a prose term shows its note
+    // (touch screens have no hover); tapping anywhere else hides it.
+    const click = (e: MouseEvent) => {
+      const term = (e.target as Element | null)?.closest?.('.term[data-tip]');
+      if (term) over({ target: term } as unknown as MouseEvent);
+      else hide();
+    };
+    const focus = (e: FocusEvent) => {
+      const term = (e.target as Element | null)?.closest?.('.term[data-tip]');
+      if (term) over({ target: term } as unknown as MouseEvent);
+    };
+
     document.addEventListener('mouseover', over);
+    document.addEventListener('click', click);
+    document.addEventListener('focusin', focus);
+    document.addEventListener('focusout', hide);
     window.addEventListener('scroll', hide, { passive: true });
     return () => {
       document.removeEventListener('mouseover', over);
+      document.removeEventListener('click', click);
+      document.removeEventListener('focusin', focus);
+      document.removeEventListener('focusout', hide);
       window.removeEventListener('scroll', hide);
       bubble.remove();
       highlight.remove();
