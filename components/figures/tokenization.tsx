@@ -24,7 +24,7 @@ export function TokenizationFigure() {
       <div className="flex flex-wrap items-end justify-center gap-y-3 font-mono text-sm">
         {WORDS.map((word, wi) => (
           // tokens of one word stay on one line, so a split word never wraps apart
-          <div key={wi} className="flex flex-nowrap items-end">
+          <div key={wi} className="flex flex-nowrap items-end gap-0.5">
             {word.map(({ text, id, i }) => (
               <div key={id} className="flex flex-col items-center">
                 <span
