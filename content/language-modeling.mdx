@@ -122,8 +122,6 @@ Make that concrete with three texts and one model. Measured on "one two three fo
 
 One term you'll meet constantly: **pre-training** is the industry's name for exactly this phase — training the next-token predictor on raw text (Chapter 7 explains the prefix). When a pre-training paper brags about a loss curve, the y-axis is cross-entropy, which is just log-perplexity: the same measurement on a different scale.
 
-**Reading a perplexity chart.** You'll meet perplexity plotted against training steps, model size, or (in Chapter 11) bits per weight, and four habits make those charts legible. *Down is good*: perplexity measures surprise, so the better model is the lower line. *Check where the y-axis starts*: these charts are routinely zoomed in, so a curve that looks like a cliff may be a 2% change. *Read ratios, not gaps*: because perplexity is an exponential, the same gain in loss shrinks it by the same *percentage* wherever you start, so a drop from 60 to 50 and a drop from 6 to 5 are the same size of improvement. That's why many charts put perplexity on a log axis, or just plot the loss. *Compare like with like*: perplexity scores the match between a model and a text, so two numbers are comparable only on the same evaluation text and the same tokenizer. A tokenizer that cuts text into fewer, bigger tokens has more to guess per token, and posts a higher perplexity for equally good predictions. (Papers that need to compare across tokenizers report **bits per byte** instead, which spreads the total loss over the raw length of the text rather than its token count.)
-
 <details>
 <summary>The alter ego: a language model is a compressor</summary>
 
@@ -132,6 +130,15 @@ Chapter 1 left an IOU: the logprob of a token is, in base 2, the number of **bit
 So "minimize average cross-entropy" and "compress the training data as hard as possible" are *the same objective*, not analogous — identical. A better language model is, mechanically, a better file compressor for text, and vice versa. This equivalence is why researchers sometimes describe pre-training as "compressing the internet" (Chapter 7 takes this framing literally), and why the long-running [Hutter Prize](http://prize.hutter1.net/) treats compressing Wikipedia as an AI benchmark: to compress text optimally, you must model everything that makes it predictable — grammar, facts, style, the works.
 
 </details>
+
+### Reading a perplexity chart
+
+You'll meet perplexity plotted against training steps, model size, or (in Chapter 11) bits per weight, meaning how many bits store each parameter of a compressed model. Four habits make those charts legible:
+
+- *Down is good.* Perplexity measures surprise, so the better model is the lower line.
+- *Check where the y-axis starts.* These charts are routinely zoomed in, so a curve that looks like a cliff may be a 2% change.
+- *Read ratios.* Because perplexity is an exponential, the same gain in loss shrinks it by the same *percentage* wherever you start, so a drop from 60 to 50 and a drop from 6 to 5 are the same size of improvement. That's why many charts put perplexity on a log axis, or just plot the loss.
+- *Compare like with like.* Perplexity scores the match between a model and a text, so two numbers are comparable only on the same evaluation text and the same tokenizer. A tokenizer that cuts text into fewer, bigger tokens has more to guess per token, and posts a higher perplexity for equally good predictions. (Papers that need to compare across tokenizers report **bits per byte** instead, which spreads the total loss over the raw length of the text rather than its token count.)
 
 ## A paragraph of history: the RNN era
 
