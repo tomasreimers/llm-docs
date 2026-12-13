@@ -59,10 +59,10 @@ export function EmbeddingSpaceFigure() {
                   x={(pa.x + pb.x) / 2 - 8}
                   y={(pa.y + pb.y) / 2 + 3}
                   textAnchor="end"
-                  fontSize={9.5}
+                  fontSize={10.5}
                   fontStyle="italic"
                   fill="currentColor"
-                  opacity={0.55}
+                  opacity={0.7}
                 >
                   {label}
                 </text>
