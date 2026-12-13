@@ -72,7 +72,7 @@ At the frontier, serving splits further: **prefill/decode disaggregation** runs 
 
 If decode speed is bytes-of-weights ÷ bandwidth, then halving the bytes doubles the ceiling. **Quantization** stores numbers in fewer bits — 16-bit floats down to 8-bit or 4-bit integers — by mapping each weight group's range onto a small grid (plus per-group scale factors, and care for outlier values, which is where methods like [GPTQ](https://arxiv.org/abs/2210.17323) and [AWQ](https://arxiv.org/abs/2306.00978) earn their citations).
 
-The empirical miracle: weights at 8-bit cost essentially nothing in quality, and 4-bit costs remarkably little. Most weights simply don't need the precision (that a 70B model works at 4 bits/weight is itself a clue about how diffusely information is stored; Chapter 6 again). The exception proves the rule: heavily over-trained models (Chapter 4's 8B on 15T tokens) pack more into each weight, and [degrade sooner](https://arxiv.org/abs/2411.04330) when you round them. Here is the measured curve:
+The empirical miracle: weights at 8-bit cost essentially nothing in quality, and 4-bit costs remarkably little. Most weights simply don't need the precision (that a 70B model works at 4 bits/weight is itself a clue about how diffusely information is stored; Chapter 6 again). The exception proves the rule: heavily over-trained models (Chapter 4's 8B on 15T tokens) pack more into each weight, and [degrade sooner](https://arxiv.org/abs/2411.04330) when you round them. Here is the measured curve (lower perplexity is better, and note the zoomed-in y-axis; Chapter 2 covers how to read these charts):
 
 <QuantQualityFigure />
 

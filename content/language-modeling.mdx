@@ -122,6 +122,8 @@ Make that concrete with three texts and one model. Measured on "one two three fo
 
 One term you'll meet constantly: **pre-training** is the industry's name for exactly this phase — training the next-token predictor on raw text (Chapter 7 explains the prefix). When a pre-training paper brags about a loss curve, the y-axis is cross-entropy, which is just log-perplexity: the same measurement on a different scale.
 
+**Reading a perplexity chart.** You'll meet perplexity plotted against training steps, model size, or (in Chapter 11) bits per weight, and four habits make those charts legible. *Down is good*: perplexity measures surprise, so the better model is the lower line. *Check where the y-axis starts*: these charts are routinely zoomed in, so a curve that looks like a cliff may be a 2% change. *Read ratios, not gaps*: because perplexity is an exponential, the same gain in loss shrinks it by the same *percentage* wherever you start, so a drop from 60 to 50 and a drop from 6 to 5 are the same size of improvement. That's why many charts put perplexity on a log axis, or just plot the loss. *Compare like with like*: perplexity scores the match between a model and a text, so two numbers are comparable only on the same evaluation text and the same tokenizer. A tokenizer that cuts text into fewer, bigger tokens has more to guess per token, and posts a higher perplexity for equally good predictions. (Papers that need to compare across tokenizers report **bits per byte** instead, which spreads the total loss over the raw length of the text rather than its token count.)
+
 <details>
 <summary>The alter ego: a language model is a compressor</summary>
 
