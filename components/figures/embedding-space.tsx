@@ -15,10 +15,10 @@ const POINTS: Array<{ x: number; y: number; label: string; labelAbove?: boolean 
   { x: 150, y: 148, label: 'italy' },
   { x: 178, y: 76, label: 'rome', labelAbove: true },
   // a cluster
-  { x: 490, y: 185, label: 'cat' },
-  { x: 530, y: 168, label: 'dog' },
-  { x: 505, y: 206, label: 'kitten' },
-  { x: 545, y: 192, label: 'puppy' },
+  { x: 470, y: 176, label: 'cat' },
+  { x: 545, y: 160, label: 'dog' },
+  { x: 492, y: 210, label: 'kitten' },
+  { x: 567, y: 196, label: 'puppy' },
 ];
 
 const ARROWS: Array<[string, string, string?]> = [
@@ -33,7 +33,8 @@ const P = (label: string) => POINTS.find((p) => p.label === label)!;
 export function EmbeddingSpaceFigure() {
   return (
     <Figure caption="An embedding space, projected to two dimensions (illustrative — the real thing has thousands). Similar words cluster, and directions carry relationships: the france→paris arrow and the italy→rome arrow are parallel, which is what makes king − man + woman land near queen.">
-      <svg viewBox="0 0 600 240" className="w-full max-w-xl">
+      <div className="w-full max-w-xl overflow-x-auto">
+      <svg viewBox="0 0 600 240" className="w-full min-w-[480px]">
         <defs>
           <marker id="emb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" fillOpacity={0.6} />
@@ -86,6 +87,7 @@ export function EmbeddingSpaceFigure() {
           </g>
         ))}
       </svg>
+      </div>
     </Figure>
   );
 }

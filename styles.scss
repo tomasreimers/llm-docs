@@ -272,6 +272,32 @@ html.dark .math-tip-bubble {
   padding-right: 0.6rem;
 }
 
+// Prose terms (components/term.tsx): dotted underline, help cursor.
+.term[data-tip] {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--color-gray-400);
+  text-underline-offset: 3px;
+}
+
+// Under a prose term the bubble sits over other text, so give it a card.
+.math-tip-bubble--term {
+  transform: translate(-50%, 0);
+  text-align: left;
+  font-style: normal;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  background: var(--color-white, #fff);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  width: max-content;
+}
+
+html.dark .math-tip-bubble--term {
+  background: #1d1d1f;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
 // Below the equation: centered, in the display margin.
 .math-tip-bubble--below {
   transform: translate(-50%, 0);

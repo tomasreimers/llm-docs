@@ -62,6 +62,8 @@ const STATES = train();
 
 export function BpeFigure() {
   const [tick, setTick] = useState(0);
+  // bumped on click so the autoplay timer restarts and a chosen step stays up
+  const [epoch, setEpoch] = useState(0);
 
   useEffect(() => {
     const id = window.setInterval(
@@ -69,7 +71,7 @@ export function BpeFigure() {
       PHASE_MS,
     );
     return () => window.clearInterval(id);
-  }, []);
+  }, [epoch]);
 
   const s = Math.min(tick, STATES.length - 1);
   const state = STATES[s];
@@ -107,7 +109,10 @@ export function BpeFigure() {
             <button
               key={i}
               aria-label={`Jump to merge ${i}`}
-              onClick={() => setTick(i)}
+              onClick={() => {
+                setTick(i);
+                setEpoch((e) => e + 1);
+              }}
               className="h-1.5 w-7 overflow-hidden rounded-full"
               style={{ background: ink(15) }}
             >

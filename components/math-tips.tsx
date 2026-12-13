@@ -50,10 +50,28 @@ export function MathTips() {
 
     const over = (e: MouseEvent) => {
       const el = (e.target as Element | null)?.closest?.<HTMLElement>(
-        '.katex [data-tip]',
+        '.katex [data-tip], .term[data-tip]',
       );
       if (!el) {
         hide();
+        return;
+      }
+      // Prose terms (components/term.tsx): a card just below the word.
+      if (el.classList.contains('term')) {
+        const r = el.getBoundingClientRect();
+        highlight.style.left = `${r.left - 2}px`;
+        highlight.style.top = `${r.top - 1}px`;
+        highlight.style.width = `${r.width + 4}px`;
+        highlight.style.height = `${r.height + 2}px`;
+        highlight.style.opacity = '1';
+        bubble.textContent = el.getAttribute('data-tip') || '';
+        bubble.className = 'math-tip-bubble math-tip-bubble--term';
+        bubble.style.maxWidth = '300px';
+        const half = Math.min(150, window.innerWidth / 2 - 8);
+        const cx = Math.min(Math.max(r.left + r.width / 2, half + 8), window.innerWidth - half - 8);
+        bubble.style.left = `${cx}px`;
+        bubble.style.top = `${r.bottom + 6}px`;
+        bubble.style.opacity = '1';
         return;
       }
       fixSpacing(el);
